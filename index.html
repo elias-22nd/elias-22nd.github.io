@@ -193,6 +193,12 @@
     .works { grid-template-columns: 1fr; }
     .side { display: none; }
   }
+  /* too small for four packs at once: show one at a time, each new one replaces the last */
+  @media (max-width: 820px), (max-height: 600px) {
+    .note { left: 50%; right: auto; top: 10vh; bottom: auto; translate: -50% 0; }
+    .note.on:has(~ .note.on) { opacity: 0; transform: translateY(-40px) rotate(var(--r)) scale(.9); }
+  }
+  @media (max-height: 600px) and (min-width: 600px) { .note { left: 5vw; translate: none; } }
   @media (prefers-reduced-motion: reduce) { .hint i, .lens::before, .figure img { animation: none; } .note { transition: none; } }
 </style>
 </head>
@@ -280,12 +286,13 @@
   // scroll progress through the sticky stage drives the skill notes
   const stage = document.getElementById('stage'), fig = document.getElementById('figure');
   const notes = [...document.querySelectorAll('.note')];
+  const oneByOne = matchMedia('(max-width: 820px), (max-height: 600px)');  // same condition as in the CSS
   let still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let p = 0;
   function tick() {
     p = Math.min(1, Math.max(0, -stage.getBoundingClientRect().top / (stage.offsetHeight - innerHeight)));
     stage.style.setProperty('--introO', 1 - Math.min(1, p / 0.12));
-    notes.forEach((n, i) => n.classList.toggle('on', p > 0.12 + i * 0.15));
+    notes.forEach((n, i) => n.classList.toggle('on', p > 0.12 + i * (oneByOne.matches ? 0.22 : 0.15)));
   }
   addEventListener('scroll', tick, { passive: true });
   addEventListener('resize', tick);
