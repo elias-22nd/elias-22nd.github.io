@@ -642,7 +642,7 @@ const film = document.getElementById('film');
 let FILM = false, filmGestartet = false;
 if (!location.search.includes('aufnahme') && !ruhig) {
   const an = () => { if (FILM) return; FILM = true; film.classList.add('da'); schirm.style.display = 'none'; male(true); };
-  if (film.readyState >= 2) an(); else film.addEventListener('loadeddata', an, { once: true });
+  an();   // immer gleich den Film nehmen: iOS lädt ihn erst beim Abspielen, und die Einzelbilder zeigen Fortnite
   setTimeout(() => { if (!offenBleibt) { offenBleibt = true; anstossen(); } }, 1400);   // startet auch ohne Scrollen
 } else film.remove();
 let vidAn = true;
