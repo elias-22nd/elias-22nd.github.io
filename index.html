@@ -263,11 +263,6 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 @media (max-width:520px){
   .kacheln{grid-template-columns:1fr}
 }
-@media (prefers-reduced-motion:reduce){
-  .reihe{animation:none}
-  .auf{opacity:1;transform:none;transition:none}
-  html{scroll-behavior:auto}
-}
 </style>
 </head>
 <body>
@@ -390,7 +385,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 </footer>
 
 <script>
-const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ruhig = false;   // Besitzer-Wunsch: immer animieren, auch wenn das System weniger Bewegung meldet
 const klemm = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const seg = (v, a, b) => klemm((v - a) / (b - a));
 
